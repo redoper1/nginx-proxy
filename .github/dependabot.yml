@@ -10,6 +10,15 @@ updates:
     labels:
       - "type/build"
       - "scope/dockerfile"
+    groups:
+      minor-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   # Maintain Python dependencies (test suite)
   - package-ecosystem: "pip"
@@ -20,6 +29,15 @@ updates:
       prefix: "ci"
     labels:
       - "type/ci"
+    groups:
+      minor-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   # Maintain GitHub Actions
   - package-ecosystem: "github-actions"
@@ -30,3 +48,12 @@ updates:
       prefix: "ci"
     labels:
       - "type/ci"
+    groups:
+      minor-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
