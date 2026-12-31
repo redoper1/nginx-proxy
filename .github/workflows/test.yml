@@ -52,6 +52,10 @@ jobs:
       - name: Build Docker nginx-proxy:test-dockergen image
         run: make build-nginx-proxy-test-dockergen
 
+      - name: Smoke test Alpine NGINX TLS with the rendered proxy config
+        if: matrix.base_docker_image == 'alpine'
+        run: bash test/smoke-tls.sh nginxproxy/nginx-proxy:test
+
       - name: Run tests
         run: pytest --ignore-flaky
         working-directory: test
